@@ -10,7 +10,7 @@
 	},
 	"routes": [
 		{
-			"pattern": "team.hatangso.io.vn",
+			"pattern": "hatangso.io.vn",
 			"custom_domain": true
 		}
 	]
