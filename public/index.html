@@ -8,7 +8,7 @@
 
     <!-- SEO & Metadata cho domain chính thức hatangso.io.vn -->
     <meta name="description"
-        content="Giới thiệu 6 thành viên Trung tâm Kinh doanh Giải pháp — VNPT Vĩnh Long, phụ trách trọn vẹn hồ sơ đầu vào với đối tác, từ tờ trình chủ trương đến hồ sơ thanh toán.">
+        content="Giới thiệu 6 thành viên Trung tâm Kinh doanh Giải pháp — VNPT Vĩnh Long, phụ trách hồ sơ đầu vào với đối tác, từ tờ trình chủ trương đến hồ sơ thanh toán.">
     <meta name="theme-color" content="#fbfbfd" id="meta-theme-color">
     <link rel="canonical" href="https://hatangso.io.vn/">
 
@@ -518,6 +518,12 @@
                 #0a0a0c;
         }
 
+        /* Nới vùng tô màu để không cắt dấu tiếng Việt và đuôi chữ g, y; margin âm giữ nguyên khoảng cách */
+        [class*="text-grad-"] {
+            padding-block: 0.16em 0.24em;
+            margin-block: -0.16em -0.24em;
+        }
+
         .text-grad-titanium {
             background: linear-gradient(180deg, #fffdf9 10%, #d6ccc2 58%, #8e867c 100%);
             -webkit-background-clip: text;
@@ -863,9 +869,9 @@
                 accentHex: "#e5c07b",
                 stageBg: ["#1d1d22", "#0f0f13"],
                 stageBorder: "rgba(229, 192, 123, 0.30)",
-                taglineLead: "Điều phối nhịp nhàng.",
-                taglineBold: "Gắn kết đội ngũ.",
-                description: "Quản lý nhóm và điều phối tiến độ công việc chung; trực tiếp tổng hợp số liệu, lập báo cáo, hỗ trợ mảng Kỹ thuật – Đầu tư, thực hiện hồ sơ thanh toán và làm việc với đối tác.",
+                taglineLead: "Phụ trách",
+                taglineBold: "quản lý nhóm và tiến độ công việc.",
+                description: "Quản lý nhóm và tiến độ công việc chung. Tổng hợp số liệu, lập báo cáo, hỗ trợ mảng Kỹ thuật – Đầu tư, làm hồ sơ thanh toán và làm việc với đối tác.",
                 tasks: [
                     "Quản lý nhóm và điều phối tiến độ",
                     "Tổng hợp số liệu và lập báo cáo",
@@ -890,9 +896,9 @@
                 accentHex: "#0071e3",
                 stageBg: ["#eef5ff", "#dcebff"],
                 stageBorder: "rgba(0, 113, 227, 0.22)",
-                taglineLead: "Hồ sơ chỉn chu.",
-                taglineBold: "Thanh toán thông suốt.",
-                description: "Phụ trách hồ sơ thanh toán từ khâu lập đến khi hoàn tất, theo dõi sát tiến độ và trực tiếp làm việc với các đối tác triển khai.",
+                taglineLead: "Phụ trách",
+                taglineBold: "hồ sơ thanh toán.",
+                description: "Lập hồ sơ thanh toán, theo dõi đến khi thanh toán xong và làm việc với các đối tác triển khai.",
                 tasks: [
                     "Lập và hoàn thiện hồ sơ thanh toán",
                     "Thực hiện thủ tục và theo dõi tiến độ thanh toán",
@@ -915,9 +921,9 @@
                 accentHex: "#c084fc",
                 stageBg: ["#231630", "#130c1c"],
                 stageBorder: "rgba(216, 180, 254, 0.28)",
-                taglineLead: "Chỉn chu từng văn bản.",
-                taglineBold: "Chính xác từng số liệu.",
-                description: "Thực hiện hồ sơ thanh toán của Trung tâm Kinh doanh Giải pháp, đồng thời quản lý, phát hành văn bản và tổng hợp số liệu định kỳ phục vụ công tác điều hành.",
+                taglineLead: "Phụ trách",
+                taglineBold: "hồ sơ thanh toán và văn bản.",
+                description: "Làm hồ sơ thanh toán của Trung tâm Kinh doanh Giải pháp, quản lý và phát hành văn bản, tổng hợp số liệu định kỳ.",
                 tasks: [
                     "Thực hiện hồ sơ thanh toán của Trung tâm",
                     "Quản lý và phát hành văn bản",
@@ -940,9 +946,9 @@
                 accentHex: "#10b981",
                 stageBg: ["#0e1f1c", "#081214"],
                 stageBorder: "rgba(52, 211, 153, 0.30)",
-                taglineLead: "Kiểm soát chặt chẽ.",
-                taglineBold: "Minh bạch từng con số.",
-                description: "Quản lý việc xuất hóa đơn cho khách hàng, trao đổi giá với đối tác và phối hợp với bộ phận kế toán để báo cáo, ghi nhận chi phí chính xác.",
+                taglineLead: "Phụ trách",
+                taglineBold: "hóa đơn và chi phí.",
+                description: "Quản lý việc xuất hóa đơn cho khách hàng, trao đổi giá với đối tác, phối hợp với kế toán để báo cáo và ghi nhận chi phí.",
                 tasks: [
                     "Quản lý xuất hóa đơn cho khách hàng",
                     "Trao đổi giá với đối tác",
@@ -965,9 +971,9 @@
                 accentHex: "#38bdf8",
                 stageBg: ["#0b2239", "#051121"],
                 stageBorder: "rgba(125, 211, 252, 0.28)",
-                taglineLead: "Đúng chuẩn, đúng hạn.",
-                taglineBold: "Đồng hành Chính quyền số.",
-                description: "Phụ trách hồ sơ, thủ tục thanh toán đặc thù của khối Chính quyền số, đồng thời quản lý việc xuất hóa đơn, bảo đảm chính xác và đúng hạn.",
+                taglineLead: "Phụ trách",
+                taglineBold: "hồ sơ khối Chính quyền số.",
+                description: "Làm hồ sơ, thủ tục thanh toán của khối Chính quyền số và quản lý việc xuất hóa đơn.",
                 tasks: [
                     "Thực hiện hồ sơ, thủ tục thanh toán khối Chính quyền số",
                     "Quản lý việc xuất hóa đơn"
@@ -989,9 +995,9 @@
                 accentHex: "#f97316",
                 stageBg: ["#fff4e8", "#ffe7d1"],
                 stageBorder: "rgba(249, 115, 22, 0.25)",
-                taglineLead: "Vững từ chủ trương.",
-                taglineBold: "Mở lối cho giải pháp.",
-                description: "Phụ trách soạn thảo và hoàn thiện tờ trình chủ trương hỗ trợ Kỹ thuật – Đầu tư, tạo nền tảng vững chắc để Trung tâm triển khai các dự án giải pháp.",
+                taglineLead: "Phụ trách",
+                taglineBold: "tờ trình chủ trương.",
+                description: "Soạn thảo và hoàn thiện tờ trình chủ trương hỗ trợ Kỹ thuật – Đầu tư cho các dự án giải pháp của Trung tâm.",
                 tasks: [
                     "Lập tờ trình chủ trương hỗ trợ Kỹ thuật – Đầu tư"
                 ],
@@ -1889,7 +1895,7 @@
                                     </div>
                                     <div class="reveal-up d-4 mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-orange-500/20 text-xs font-medium text-apple-textDark shadow-sm">
                                         <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-                                        <span>Khởi đầu từ tờ trình chủ trương</span>
+                                        <span>Hỗ trợ Kỹ thuật – Đầu tư</span>
                                     </div>
                                 </div>
 
