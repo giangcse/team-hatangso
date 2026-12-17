@@ -248,11 +248,267 @@
 
         /* ==================== BẢNG CHẤT LIỆU & HIỆU ỨNG RIÊNG CHO TỪNG CÁ TÍNH ==================== */
 
-        /* 0. Team Keynote: Ánh sáng nhẹ & chữ chuyển sắc xanh VNPT */
-        .text-grad-keynote {
-            background: linear-gradient(110deg, #1d1d1f 10%, #0071e3 58%, #00a2ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* 0. Trang đầu: Cổng bento — lối vào các trang công cụ, 6 thành viên và quy trình hồ sơ */
+        .bg-bento {
+            background: #e6ecf5;
+            color: #10203c;
+        }
+
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            grid-template-rows: auto minmax(230px, 1fr) auto;
+            gap: 14px;
+            min-height: min(calc(100dvh - 80px), 840px);
+        }
+
+        .tile {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 24px;
+            background: #ffffff;
+        }
+
+        .bento a:focus-visible {
+            outline: 3px solid #10203c;
+            outline-offset: 3px;
+        }
+
+        .tile-intro {
+            grid-column: span 7;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+            padding: 28px 32px;
+        }
+
+        .tile-intro img {
+            position: absolute;
+            right: 28px;
+            top: 50%;
+            height: 78%;
+            width: auto;
+            transform: translateY(-50%);
+            opacity: 0.16;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .bento-tools {
+            grid-column: span 5;
+            display: grid;
+            gap: 14px;
+        }
+
+        .tile-tool {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 24px;
+            background: #0050f0;
+            color: #ffffff;
+            transition: background-color 0.2s ease;
+        }
+
+        .tile-tool svg {
+            flex: none;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tile-tool:hover {
+            background: #003fc2;
+        }
+
+        .tile-tool:hover svg {
+            transform: translate(3px, -3px);
+        }
+
+        .tile-member {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 16px 0;
+            background: color-mix(in srgb, var(--accent) 30%, #ffffff);
+        }
+
+        .tile-member svg {
+            flex: 1 1 0;
+            min-height: 150px;
+            width: 100%;
+            margin-top: 8px;
+            transform-origin: 50% 100%;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tile-member:hover svg {
+            transform: scale(1.06);
+        }
+
+        .tile-mission {
+            grid-column: 1 / -1;
+            padding: 24px 32px 26px;
+        }
+
+        .mission-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 18px;
+        }
+
+        .mission-steps li {
+            position: relative;
+            padding: 20px 24px 0 0;
+        }
+
+        /* Đường nối thể hiện 4 khâu nối tiếp nhau */
+        .mission-steps li::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #0050f0;
+        }
+
+        .mission-steps li:last-child::before {
+            right: auto;
+            width: 12px;
+        }
+
+        .mission-steps li::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #0050f0;
+        }
+
+        @media (min-width: 1024px) and (max-width: 1199px) {
+            .tile-intro img {
+                top: auto;
+                bottom: 24px;
+                height: 108px;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .bento {
+                grid-template-rows: none;
+                min-height: 0;
+            }
+
+            .tile-intro,
+            .bento-tools {
+                grid-column: 1 / -1;
+            }
+
+            .bento-tools {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .tile-member {
+                grid-column: span 4;
+            }
+
+            .tile-member svg {
+                flex: none;
+                height: 190px;
+            }
+
+            .mission-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                row-gap: 24px;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .bento,
+            .bento-tools {
+                gap: 10px;
+            }
+
+            .bento-tools {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .tile {
+                border-radius: 20px;
+            }
+
+            .tile-intro {
+                padding: 22px 20px;
+            }
+
+            .tile-intro img {
+                right: 12px;
+                top: 12px;
+                height: 116px;
+                transform: none;
+            }
+
+            .tile-tool {
+                padding: 14px 20px;
+            }
+
+            .tile-member {
+                grid-column: span 6;
+                padding: 14px 14px 0;
+            }
+
+            .tile-member svg {
+                height: 150px;
+            }
+
+            .tile-mission {
+                padding: 22px 20px;
+            }
+
+            .mission-steps {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 0;
+            }
+
+            .mission-steps li {
+                padding: 0 0 20px 28px;
+            }
+
+            .mission-steps li:last-child {
+                padding-bottom: 0;
+            }
+
+            .mission-steps li::before {
+                top: 5px;
+                bottom: -5px;
+                left: 5px;
+                right: auto;
+                width: 2px;
+                height: auto;
+            }
+
+            .mission-steps li:last-child::before {
+                display: none;
+            }
+
+            .mission-steps li::after {
+                top: 5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tile-tool svg,
+            .tile-member svg {
+                transition: none;
+            }
         }
 
         /* 1. Phan Thanh Giảng — Titanium Command (iPhone Pro Titanium) */
@@ -466,7 +722,7 @@
                 class="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold tracking-tight opacity-90 hover:opacity-100 transition-opacity shrink-0">
                 <span id="nav-logo-dot"
                     class="w-5 h-5 rounded-full text-white flex items-center justify-center text-[9px] font-bold tracking-tighter transition-colors duration-300"
-                    style="background-color: #0071e3;">VN</span>
+                    style="background-color: #0050f0;">VN</span>
                 <span>VNPT Vĩnh Long</span>
             </a>
 
@@ -489,108 +745,79 @@
     <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main>
 
-        <!-- ==================== SECTION 0: KEYNOTE TỔNG QUAN CẢ TEAM ==================== -->
-        <section id="team-keynote" data-nav-theme="light" data-nav-accent="#0071e3" data-nav-label="00 • Đội ngũ"
-            class="showcase-section is-visible relative min-h-[100dvh] flex items-center pt-16 pb-8 sm:pt-20 sm:pb-10 bg-apple-white text-apple-textDark overflow-hidden">
-            <!-- Quầng sáng Keynote nhẹ -->
-            <div class="ambient-pulse pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[20rem] rounded-full blur-[110px]"
-                style="background: radial-gradient(circle, rgba(0,113,227,0.14), transparent 70%);"></div>
-
-            <div class="section-stage relative z-10 max-w-[1040px] mx-auto w-full px-4 sm:px-6">
-                <!-- Tiêu đề phá cách kiểu Apple Event: Bố cục Editorial cân đối -->
-                <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                    <!-- Logo VNPT mờ làm nền, neo theo tiêu đề để không bị thẻ nhiệm vụ che -->
-                    <img src="/vnpt-logo.png" alt="" aria-hidden="true" width="256" height="256" draggable="false"
-                        class="pointer-events-none select-none absolute -bottom-5 left-1/2 lg:left-[59%] -translate-x-1/2 w-auto h-[13.5rem] lg:h-[clamp(12.5rem,31vh,18rem)] max-w-none opacity-[0.11]">
-
-                    <div class="max-w-2xl">
-                        <p class="reveal-up text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-apple-blue mb-3">
-                            Trung tâm Kinh doanh Giải pháp • VNPT Vĩnh Long
-                        </p>
-                        <h1 class="reveal-up d-1 text-4xl sm:text-6xl lg:text-[4.35rem] font-extrabold tracking-[-0.045em] leading-[1.02]">
-                            Sáu cá tính.<br>
-                            <span class="text-grad-keynote">Chung một nhịp.</span>
-                        </h1>
-                    </div>
-
-                    <div class="reveal-up d-2 lg:max-w-xs lg:text-right">
-                        <p class="text-sm sm:text-[15px] text-apple-textMuted leading-relaxed">
-                            Đội ngũ đến từ <strong class="font-semibold text-apple-textDark">Phòng Giải pháp</strong>
-                            và <strong class="font-semibold text-apple-textDark">Phòng Khách hàng Doanh nghiệp</strong>
-                            — mỗi người một thế mạnh, cùng phối hợp để mọi hồ sơ được xử lý liền mạch.
-                        </p>
-                    </div>
+        <!-- ==================== SECTION 0: CỔNG BENTO ==================== -->
+        <section id="team-keynote" data-nav-theme="light" data-nav-accent="#0050f0" data-nav-label="00 • Đội ngũ"
+            class="showcase-section is-visible bg-bento relative min-h-[100dvh] flex items-center pt-16 pb-4">
+            <div class="bento w-full max-w-[1240px] mx-auto px-4 sm:px-6">
+                <div class="tile tile-intro">
+                    <!-- Logo VNPT mờ làm nền -->
+                    <img src="/vnpt-logo.png" alt="" aria-hidden="true" width="256" height="256" draggable="false">
+                    <h1 class="relative text-[40px] sm:text-[56px] font-extrabold tracking-[-0.045em] leading-[1.03]">
+                        Sáu cá tính.<br>Chung một nhịp.
+                    </h1>
+                    <p class="relative max-w-[30rem] lg:max-w-[24rem] text-[15px] sm:text-base text-[#4b5d7c] leading-relaxed">
+                        Đội ngũ Trung tâm Kinh doanh Giải pháp, VNPT Vĩnh Long, đến từ
+                        <strong class="font-semibold text-[#10203c]">Phòng Giải pháp</strong> và
+                        <strong class="font-semibold text-[#10203c]">Phòng Khách hàng Doanh nghiệp</strong>.
+                    </p>
                 </div>
 
-                <!-- 1 Thẻ duy nhất gom toàn bộ Nhiệm vụ trọng tâm của Team -->
-                <div class="reveal-scale d-3 mt-8 sm:mt-10">
-                    <div
-                        class="rounded-[32px] bg-white/90 backdrop-blur-xl border border-black/[0.07] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.12)] p-6 sm:p-8">
-                        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-black/[0.07]">
-                            <div class="flex items-center gap-3">
-                                <span class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-apple-blue text-white text-[11px] font-semibold tracking-wider uppercase">
-                                    Nhiệm vụ trọng tâm
-                                </span>
-                                <span class="text-xs sm:text-sm font-medium text-apple-textMuted">
-                                    06 thành viên • 06 mảng phụ trách
-                                </span>
-                            </div>
-                            <span class="font-mono text-xs text-apple-textMuted tracking-tight">KDGP • VĨNH LONG</span>
-                        </div>
-
-                        <div class="mt-6">
-                            <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-apple-textDark">
-                                Xử lý trọn vẹn hồ sơ đầu vào với đối tác
-                            </h2>
-                            <p class="mt-2 max-w-2xl text-sm text-apple-textMuted leading-relaxed">
-                                Mỗi hồ sơ đi qua bốn khâu, từ trình chủ trương đến hoàn tất thanh toán.
-                            </p>
-                        </div>
-
-                        <!-- 4 khâu xử lý hồ sơ theo trình tự -->
-                        <ol class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                            <li class="border-t-2 border-apple-blue/20 pt-3">
-                                <div class="flex items-baseline gap-2">
-                                    <span class="font-mono text-xs font-semibold text-apple-blue">01</span>
-                                    <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-apple-textDark">Tờ trình chủ trương</h3>
-                                </div>
-                                <p class="mt-1.5 text-[13px] text-apple-textMuted leading-relaxed">Soạn thảo, hoàn thiện tờ trình chủ trương hỗ trợ Kỹ thuật – Đầu tư.</p>
-                            </li>
-                            <li class="border-t-2 border-apple-blue/20 pt-3">
-                                <div class="flex items-baseline gap-2">
-                                    <span class="font-mono text-xs font-semibold text-apple-blue">02</span>
-                                    <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-apple-textDark">Trao đổi giá</h3>
-                                </div>
-                                <p class="mt-1.5 text-[13px] text-apple-textMuted leading-relaxed">Làm việc trực tiếp với đối tác để trao đổi giá cho từng hồ sơ.</p>
-                            </li>
-                            <li class="border-t-2 border-apple-blue/20 pt-3">
-                                <div class="flex items-baseline gap-2">
-                                    <span class="font-mono text-xs font-semibold text-apple-blue">03</span>
-                                    <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-apple-textDark">Phát hành văn bản</h3>
-                                </div>
-                                <p class="mt-1.5 text-[13px] text-apple-textMuted leading-relaxed">Quản lý, phát hành văn bản và tổng hợp số liệu định kỳ.</p>
-                            </li>
-                            <li class="border-t-2 border-apple-blue/20 pt-3">
-                                <div class="flex items-baseline gap-2">
-                                    <span class="font-mono text-xs font-semibold text-apple-blue">04</span>
-                                    <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-apple-textDark">Hồ sơ thanh toán</h3>
-                                </div>
-                                <p class="mt-1.5 text-[13px] text-apple-textMuted leading-relaxed">Lập hồ sơ, thực hiện thủ tục và theo dõi đến khi thanh toán hoàn tất.</p>
-                            </li>
-                        </ol>
-                    </div>
-                </div>
-
-                <!-- Chỉ dẫn cuộn tối giản -->
-                <div class="reveal-up d-4 mt-7 flex items-center justify-between text-xs text-apple-textMuted">
-                    <span class="font-mono uppercase tracking-widest opacity-70">Thành viên 01 → 06</span>
-                    <span class="inline-flex items-center gap-1.5 font-medium text-apple-textDark">
-                        <span>Cuộn xuống để gặp gỡ từng thành viên</span>
-                        <svg class="w-3.5 h-3.5 animate-bounce text-apple-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                <nav class="bento-tools" aria-label="Các trang công cụ">
+                    <a class="tile tile-tool" href="https://dauvao.hatangso.io.vn/" target="_blank" rel="noopener">
+                        <span>
+                            <span class="block text-lg lg:text-[22px] font-bold tracking-[-0.02em] leading-tight">Thủ tục đầu vào</span>
+                            <span class="block mt-1 text-[13px] text-white/85 break-words">dauvao.hatangso.io.vn</span>
+                        </span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9" />
                         </svg>
-                    </span>
+                    </a>
+                    <a class="tile tile-tool" href="https://dutoan.hatangso.io.vn/" target="_blank" rel="noopener">
+                        <span>
+                            <span class="block text-lg lg:text-[22px] font-bold tracking-[-0.02em] leading-tight">Dự toán</span>
+                            <span class="block mt-1 text-[13px] text-white/85 break-words">dutoan.hatangso.io.vn</span>
+                        </span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                    </a>
+                    <a class="tile tile-tool" href="https://tttm.hatangso.io.vn/" target="_blank" rel="noopener">
+                        <span>
+                            <span class="block text-lg lg:text-[22px] font-bold tracking-[-0.02em] leading-tight">Khảo sát TTTM</span>
+                            <span class="block mt-1 text-[13px] text-white/85 break-words">tttm.hatangso.io.vn</span>
+                        </span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                    </a>
+                </nav>
+
+                <!-- 6 ô thành viên, render từ TEAM_MEMBERS, bấm để đến phần giới thiệu riêng -->
+                <div id="bento-members" class="contents"></div>
+
+                <div class="tile tile-mission">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.025em]">Xử lý trọn vẹn hồ sơ đầu vào với đối tác</h2>
+                        <p class="text-sm text-[#4b5d7c]">Nhiệm vụ trọng tâm, qua bốn khâu</p>
+                    </div>
+                    <ol class="mission-steps">
+                        <li>
+                            <h3 class="text-base font-bold tracking-[-0.015em]">Tờ trình chủ trương</h3>
+                            <p class="mt-1 text-sm text-[#4b5d7c] leading-relaxed">Soạn thảo, hoàn thiện tờ trình chủ trương hỗ trợ Kỹ thuật – Đầu tư.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-base font-bold tracking-[-0.015em]">Trao đổi giá</h3>
+                            <p class="mt-1 text-sm text-[#4b5d7c] leading-relaxed">Làm việc trực tiếp với đối tác để trao đổi giá cho từng hồ sơ.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-base font-bold tracking-[-0.015em]">Phát hành văn bản</h3>
+                            <p class="mt-1 text-sm text-[#4b5d7c] leading-relaxed">Quản lý, phát hành văn bản và tổng hợp số liệu định kỳ.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-base font-bold tracking-[-0.015em]">Hồ sơ thanh toán</h3>
+                            <p class="mt-1 text-sm text-[#4b5d7c] leading-relaxed">Lập hồ sơ, thực hiện thủ tục và theo dõi đến khi thanh toán hoàn tất.</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>
@@ -1045,8 +1272,9 @@
              * Vẽ chân dung minh họa phong cách Apple Studio theo đúng giới tính, năm sinh,
              * kiểu tóc, kính cận và trang phục riêng theo cá tính của từng thành viên
              */
-            function createStudioCharacterSVG(m) {
-                const uid = `m${m.id}`;
+            function createStudioCharacterSVG(m, bare = false) {
+                // bare: chỉ vẽ nhân vật, không khung nền (dùng cho ô bento)
+                const uid = bare ? `b${m.id}` : `m${m.id}`;
                 const isFemale = m.gender === "female";
                 const skinTone = isFemale ? "#fde0cc" : (m.birthYear <= 1985 ? "#ecc2a4" : "#f5cfb4");
                 const skinShadow = isFemale ? "#edc2a6" : (m.birthYear <= 1985 ? "#d4a483" : "#dfb192");
@@ -1173,7 +1401,9 @@
                     : "";
 
                 return `
-                <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-[0_24px_38px_rgba(0,0,0,0.28)]" role="img" aria-label="Chân dung minh họa ${escapeHTML(m.name)}">
+                <svg ${bare
+                    ? `viewBox="50 46 220 214" preserveAspectRatio="xMidYMax meet" aria-hidden="true"`
+                    : `viewBox="0 0 320 320" class="w-full h-full drop-shadow-[0_24px_38px_rgba(0,0,0,0.28)]" role="img" aria-label="Chân dung minh họa ${escapeHTML(m.name)}"`}>
                     <defs>
                         <linearGradient id="stageBg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="${m.stageBg[0]}"/>
@@ -1190,11 +1420,11 @@
                     </defs>
 
                     <!-- Khung Apple Squircle nền Studio -->
-                    <rect x="8" y="8" width="304" height="304" rx="68" fill="url(#stageBg-${uid})" stroke="${m.stageBorder}" stroke-width="1.5"/>
+                    ${bare ? "" : `<rect x="8" y="8" width="304" height="304" rx="68" fill="url(#stageBg-${uid})" stroke="${m.stageBorder}" stroke-width="1.5"/>`}
 
                     <g clip-path="url(#squircleClip-${uid})">
                         <!-- Đèn chiếu Studio mềm phía sau nhân vật -->
-                        <circle cx="160" cy="116" r="120" fill="url(#studioSpot-${uid})"/>
+                        ${bare ? "" : `<circle cx="160" cy="116" r="120" fill="url(#studioSpot-${uid})"/>`}
 
                         <!-- Lớp tóc sau -->
                         ${hairBack}
@@ -1240,8 +1470,21 @@
                     </g>
 
                     <!-- Viền sáng kính mỏng bên trong Squircle -->
-                    <rect x="9.5" y="9.5" width="301" height="301" rx="66.5" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+                    ${bare ? "" : `<rect x="9.5" y="9.5" width="301" height="301" rx="66.5" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>`}
                 </svg>
+            `;
+            }
+
+            /**
+             * Ô thành viên trên trang đầu bento, dẫn đến section giới thiệu riêng
+             */
+            function renderMemberTile(m) {
+                return `
+                <a class="tile tile-member" href="#member-${m.id}" style="--accent: ${m.accentHex}">
+                    <span class="text-[15px] font-bold tracking-[-0.015em] leading-snug">${escapeHTML(m.name)}</span>
+                    <span class="mt-0.5 text-[13px] leading-snug text-[#33435f]">${escapeHTML(m.archetype)}</span>
+                    ${createStudioCharacterSVG(m, true)}
+                </a>
             `;
             }
 
@@ -1920,6 +2163,10 @@
              */
             document.addEventListener("DOMContentLoaded", () => {
                 try {
+                    const memberTiles = document.getElementById("bento-members");
+                    if (memberTiles) {
+                        memberTiles.innerHTML = TEAM_MEMBERS.map(renderMemberTile).join("");
+                    }
                     const container = document.getElementById("apple-member-sections");
                     if (container) {
                         container.innerHTML = TEAM_MEMBERS.map(renderBespokeMemberSection).join("");
