@@ -1970,6 +1970,7 @@
 
                     if (!prefersReducedMotion) {
                         const vh = window.innerHeight || 1;
+                        const isWideLayout = window.innerWidth >= 1024;
 
                         sections.forEach(sec => {
                             const rect = sec.getBoundingClientRect();
@@ -1978,8 +1979,11 @@
                             const seamGlow = sec.querySelector(".section-seam-glow");
 
                             // 1. Hiệu ứng chuyển cảnh 3D Depth giữa section đi ra và section đi vào
+                            //    Chỉ áp dụng khi section nằm gọn trong một màn hình; section dài phải cuộn để đọc
+                            //    (điện thoại, màn hình thấp) thì giữ nội dung rõ nét suốt lúc cuộn.
                             if (stage) {
-                                if (Math.abs(rect.top) < 1) {
+                                const fitsScreen = isWideLayout && rect.height <= vh * 1.05;
+                                if (!fitsScreen || Math.abs(rect.top) < 1) {
                                     stage.style.transform = "none";
                                     stage.style.opacity = "1";
                                     stage.style.filter = "none";
